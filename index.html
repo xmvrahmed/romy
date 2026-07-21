@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story 💕</title>
+
+    <!-- Google Fonts: Romantic & Elegant -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================ */
+        /*   CSS VARIABLES & RESET                      */
+        /* ============================================ */
+        :root {
+            --blush: #f8d5e0;
+            --rose: #e75480;
+            --deep-rose: #c0395b;
+            --cream: #fffaf5;
+            --gold: #d4a574;
+            --soft-pink: #fff0f5;
+            --white: #ffffff;
+            --text-dark: #3d2c33;
+            --text-medium: #6b4d57;
+            --shadow-soft: 0 8px 32px rgba(231, 84, 128, 0.12);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Lora', 'Georgia', serif;
+            background: linear-gradient(170deg, #fff5f7 0%, #fef0f4 25%, #fffaf5 50%, #fff0f5 75%, #fdf6f9 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ============================================ */
+        /*   FLOATING HEARTS BACKGROUND                */
+        /* ============================================ */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            opacity: 0;
+            animation: floatUp 8s ease-in infinite;
+            font-size: 1.2rem;
+            color: var(--rose);
+            filter: blur(0.5px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) scale(0.3) rotate(0deg);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.7;
+            }
+            35% {
+                opacity: 0.5;
+                transform: translateY(65vh) scale(1.1) rotate(25deg);
+            }
+            70% {
+                opacity: 0.25;
+                transform: translateY(25vh) scale(0.7) rotate(-15deg);
+            }
+            100% {
+                transform: translateY(-10vh) scale(0.2) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================ */
+        /*   NAVIGATION                                */
+        /* ============================================ */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 0;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(231, 84, 128, 0.06);
+        }
+
+        nav .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 0 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--deep-rose);
+            background: rgba(231, 84, 128, 0.07);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 20px;
+            height: 2px;
+            background: var(--rose);
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* ============================================ */
+        /*   HERO SECTION                              */
+        /* ============================================ */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 1.5rem 80px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero h1 .ampersand {
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold);
+            font-size: 1.1em;
+            font-weight: 400;
+            display: inline-block;
+            animation: pulseAmpersand 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseAmpersand {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            font-style: italic;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero .heart-divider {
+            margin: 1.5rem auto;
+            font-size: 1.8rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            letter-spacing: 8px;
+            color: var(--rose);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================ */
+        /*   LOVE COUNTER                              */
+        /* ============================================ */
+        .love-counter {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem 1.5rem 3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .love-counter .counter-card {
+            display: inline-block;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 3rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .love-counter .counter-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .love-counter .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            letter-spacing: 2px;
+        }
+
+        .love-counter .counter-detail {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================ */
+        /*   SECTION HEADERS                           */
+        /* ============================================ */
+        .section-header {
+            text-align: center;
+            padding: 2rem 1.5rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            letter-spacing: 1px;
+        }
+
+        .section-header .section-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .section-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blush), var(--rose));
+            margin: 0.8rem auto 0;
+            border-radius: 3px;
+        }
+
+        /* ============================================ */
+        /*   PHOTO GALLERY                             */
+        /* ============================================ */
+        /*   ⚠️⚠️⚠️  REPLACE THE src URLs BELOW WITH   */
+        /*   YOUR OWN PHOTOS! See comments for each.    */
+        /*   You can use local paths like:              */
+        /*   src="images/our-photo-1.jpg"               */
+        /*   Or hosted URLs.                            */
+        /* ============================================ */
+        .gallery-section {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 1.5rem 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--blush);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(231, 84, 128, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+            color: #fff;
+            padding: 1.2rem 1rem 0.8rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .photo-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid-style variant */
+        .gallery-item.polaroid {
+            aspect-ratio: auto;
+            background: #fff;
+            padding: 10px 10px 30px 10px;
+            border-radius: 4px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+        .gallery-item.polaroid img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .gallery-item.polaroid .photo-caption {
+            position: relative;
+            background: transparent;
+            color: var(--text-dark);
+            opacity: 1;
+            transform: none;
+            padding: 0.6rem 0 0;
+            font-size: 1rem;
+        }
+
+        /* ============================================ */
+        /*   MEMORY TIMELINE                           */
+        /* ============================================ */
+        /*   ⚠️⚠️⚠️  CUSTOMIZE THESE MEMORIES!         */
+        /*   Change the dates, titles, and descriptions */
+        /*   to match YOUR real memories together.      */
+        /* ============================================ */
+        .timeline-section {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 1.5rem 4rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--blush), var(--rose), var(--blush));
+            border-radius: 3px;
+        }
+
+        .timeline-entry {
+            position: relative;
+            margin-bottom: 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 1.8rem;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .timeline-entry:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .timeline-entry::before {
+            content: '💕';
+            position: absolute;
+            left: -2.35rem;
+            top: 1.3rem;
+            font-size: 1.1rem;
+            background: #fff;
+            border-radius: 50%;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(231, 84, 128, 0.2);
+            z-index: 2;
+        }
+
+        .timeline-entry .entry-date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-entry .entry-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-entry .entry-desc {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        /* ============================================ */
+        /*   REASONS I LOVE YOU                        */
+        /* ============================================ */
+        .reasons-section {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 1.5rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .reason-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .reason-card .reason-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .reason-card .reason-text {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-style: italic;
+        }
+
+        /* ============================================ */
+        /*   LOVE LETTER / MESSAGE                     */
+        /* ============================================ */
+        .letter-section {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 1.5rem 4rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .love-letter {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(231, 84, 128, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .love-letter .letter-greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+        }
+
+        .love-letter .letter-body {
+            font-size: 1rem;
+            color: var(--text-medium);
+            line-height: 1.9;
+            font-style: italic;
+        }
+
+        .love-letter .letter-closing {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-top: 1.5rem;
+            text-align: right;
+        }
+
+        /* ============================================ */
+        /*   SURPRISE BUTTON                           */
+        /* ============================================ */
+        .surprise-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1rem 1.5rem 4rem;
+        }
+
+        .surprise-btn {
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: #fff;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 28px rgba(231, 84, 128, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(231, 84, 128, 0.4);
+        }
+        .surprise-btn:active {
+            transform: scale(0.96);
+        }
+
+        .surprise-message {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--deep-rose);
+            animation: fadeInUp 0.6s ease-out;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow-soft);
+        }
+        .surprise-message.visible {
+            display: block;
+        }
+
+        /* ============================================ */
+        /*   FOOTER                                    */
+        /* ============================================ */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem 1.5rem 3rem;
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        footer .footer-hearts {
+            font-size: 1.3rem;
+            letter-spacing: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================ */
+        /*   LIGHTBOX (for gallery images)             */
+        /* ============================================ */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .lightbox-overlay img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .lightbox-overlay.active img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10000;
+            transition: transform 0.2s;
+        }
+        .lightbox-close:hover {
+            transform: scale(1.2);
+        }
+
+        /* ============================================ */
+        /*   RESPONSIVE ADJUSTMENTS                    */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            nav .nav-inner {
+                gap: 0.8rem;
+            }
+            nav a {
+                font-size: 0.82rem;
+                padding: 6px 12px;
+            }
+            .hero {
+                padding: 60px 1rem 40px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 0.8rem;
+            }
+            .gallery-item {
+                aspect-ratio: 3 / 4;
+            }
+            .timeline {
+                padding-left: 2rem;
+            }
+            .timeline::before {
+                left: 12px;
+            }
+            .timeline-entry::before {
+                left: -1.8rem;
+                font-size: 0.9rem;
+                top: 1rem;
+            }
+            .love-counter .counter-card {
+                padding: 1.5rem 1.8rem;
+            }
+            .love-counter .counter-number {
+                font-size: 2.2rem;
+            }
+            .love-letter {
+                padding: 1.8rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+            nav .nav-inner {
+                gap: 0.3rem;
+            }
+            nav a {
+                font-size: 0.7rem;
+                padding: 5px 8px;
+                letter-spacing: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!--   FLOATING HEARTS CONTAINER                  -->
+    <!-- ============================================ -->
+    <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
+
+    <!-- ============================================ -->
+    <!--   NAVIGATION                                 -->
+    <!-- ============================================ -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#home">🏠 Home</a>
+            <a href="#gallery">📸 Gallery</a>
+            <a href="#timeline">📝 Memories</a>
+            <a href="#reasons">💖 Reasons</a>
+            <a href="#letter">💌 Letter</a>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!--   HERO SECTION                               -->
+    <!-- ============================================ -->
+    <section class="hero" id="home">
+        <p class="subtitle">✨ To the love of my life ✨</p>
+        <h1>
+            <!-- ⚠️ REPLACE "Alex" WITH YOUR NAME -->
+            Omar <span class="ampersand">&amp;</span> Mariam
+        </h1>
+        <div class="heart-divider">💕 💕 💕</div>
+        <p class="tagline">Every moment with you is my favorite memory.</p>
+    </section>
+
+    <!-- ============================================ -->
+    <!--   LOVE COUNTER                              -->
+    <!--   Start date: January 10, 2026              -->
+    <!-- ============================================ -->
+    <div class="love-counter" id="counter">
+        <div class="counter-card">
+            <p class="counter-label">💞 We've been in love for</p>
+            <p class="counter-number" id="counterDays">--</p>
+            <p class="counter-detail" id="counterDetail">Loading...</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--   PHOTO GALLERY                             -->
+    <!--   ⚠️⚠️⚠️ REPLACE EACH src WITH YOUR PHOTO!  -->
+    <!--   Use local files: src="./photos/pic1.jpg"  -->
+    <!--   Or use image URLs.                        -->
+    <!-- ============================================ -->
+    <div class="section-header" id="gallery">
+        <span class="section-icon">📸</span>
+        <h2>Our Favorite Moments</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+
+            <!-- PHOTO 1 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item polaroid" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20251220-WA0032.jpg"
+                alt="Our Photo 1"
+                loading="lazy">
+                <p class="photo-caption">The day we met 💫</p>
+            </div>
+
+            <!-- PHOTO 2 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260323-WA0009.jpg"
+                alt="Our Photo 2"
+                loading="lazy">
+                <p class="photo-caption">Our first date 🌹</p>
+            </div>
+
+            <!-- PHOTO 3 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item polaroid" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260605-WA0020.jpg"
+                alt="Our Photo 3"
+                loading="lazy">
+                <p class="photo-caption">That amazing trip 🏖️</p>
+            </div>
+
+            <!-- PHOTO 4 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260623-WA0094.jpg"
+                alt="Our Photo 4"
+                loading="lazy">
+                <p class="photo-caption">Laughter &amp; love 😂</p>
+            </div>
+
+            <!-- PHOTO 5 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item polaroid" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260703-WA0009.jpg"
+                alt="Our Photo 5"
+                loading="lazy">
+                <p class="photo-caption">Cozy nights in 🕯️</p>
+            </div>
+
+            <!-- PHOTO 6 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260126-WA0001.jpg"
+                alt="Our Photo 6"
+                loading="lazy">
+                <p class="photo-caption">My favorite smile 😍</p>
+            </div>
+
+            <!-- PHOTO 7 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item polaroid" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/IMG-20260404-WA0021.jpg"
+                alt="Our Photo 7"
+                loading="lazy">
+                <p class="photo-caption">Adventure buddies 🥾</p>
+            </div>
+
+            <!-- PHOTO 8 - REPLACE THE src URL with your photo -->
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <!-- ⚠️ REPLACE THIS src WITH YOUR PHOTO -->
+                <img src="memo/Gemini_Generated_Image_bmamzlbmamzlbmam.png"
+                alt="Our Photo 8"
+                loading="lazy">
+                <p class="photo-caption">Forever us 💕</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--   MEMORY TIMELINE                           -->
+    <!--   ⚠️ CUSTOMIZE WITH YOUR REAL MEMORIES!     -->
+    <!-- ============================================ -->
+    <div class="section-header" id="timeline">
+        <span class="section-icon">📝</span>
+        <h2>Our Beautiful Timeline</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <section class="timeline-section">
+        <div class="timeline">
+
+            <!-- MEMORY 1 - Customize this! -->
+            <div class="timeline-entry">
+                <p class="entry-date">🌸 January 10, 2026</p>
+                <h3 class="entry-title">The Day We Got Together</h3>
+                <!-- ⚠️ CHANGE THIS DESCRIPTION -->
+                <p class="entry-desc">The most beautiful beginning. From that moment, my world became brighter and my heart found its home in you, Mariam.</p>
+            </div>
+
+            <!-- MEMORY 2 - Customize this! -->
+            <div class="timeline-entry">
+                <p class="entry-date">🌹 February 14, 2026</p>
+                <h3 class="entry-title">Our First Valentine's</h3>
+                <!-- ⚠️ CHANGE THIS DESCRIPTION -->
+                <p class="entry-desc">One of the most special days i lived , specially the mjolnir. Celebrating love with you felt like a dream come true.</p>
+            </div>
+
+            <!-- MEMORY 3 - Customize this! -->
+            <div class="timeline-entry">
+                <p class="entry-date">💫 March 2026</p>
+                <h3 class="entry-title">The Start Of Our Crazy Adventure</h3>
+                <!-- ⚠️ CHANGE THIS DESCRIPTION -->
+                <p class="entry-desc">since then , u got my every first time in literally everything , u r always my first and also my last.</p>
+            </div>
+
+            <!-- MEMORY 4 - Customize this! -->
+            <div class="timeline-entry">
+                <p class="entry-date">🌍 Upcoming Adventures</p>
+                <h3 class="entry-title">So Many More to Come</h3>
+                <!-- ⚠️ CHANGE THIS DESCRIPTION -->
+                <p class="entry-desc">Every day with you is a new page in our love story. I can't wait to fill it with laughter, travels, and endless love.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--   REASONS I LOVE YOU                        -->
+    <!--   ⚠️ Customize these reasons!               -->
+    <!-- ============================================ -->
+    <div class="section-header" id="reasons">
+        <span class="section-icon">💖</span>
+        <h2>Reasons I Love You, Mariam</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <section class="reasons-section">
+        <div class="reasons-grid">
+
+            <!-- ⚠️ CUSTOMIZE THESE REASONS -->
+            <div class="reason-card">
+                <span class="reason-icon">✨</span>
+                <p class="reason-text">The way your eyes light up when you talk about something you love.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">😂</span>
+                <p class="reason-text">Your laugh — it's the most contagious and beautiful sound in the world.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🫂</span>
+                <p class="reason-text">How perfectly you fit into my arms, like we were made for each other.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🧠</span>
+                <p class="reason-text">Your brilliant mind and the way you see beauty in everything.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">💪</span>
+                <p class="reason-text">The strength you carry, even when things get tough. You inspire me.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">☀️</span>
+                <p class="reason-text">You make ordinary days feel extraordinary just by being there.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🎵</span>
+                <p class="reason-text">Every love song makes sense now, because of you.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🏡</span>
+                <p class="reason-text">With you, I've found my home, my peace, and my forever.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🏡</span>
+                <p class="reason-text">No matter how much i say , it will never be enough to express how much you mean to me.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--   LOVE LETTER                               -->
+    <!--   ⚠️ Customize this letter!                 -->
+    <!-- ============================================ -->
+    <div class="section-header" id="letter">
+        <span class="section-icon">💌</span>
+        <h2>A Letter For You</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <section class="letter-section">
+        <div class="love-letter">
+            <p class="letter-greeting">My Dearest Mariam,</p>
+            <!-- ⚠️ REPLACE THIS LETTER WITH YOUR OWN WORDS -->
+            <p class="letter-body">
+                From the moment you walked into my life, everything changed. Colors became brighter,
+                laughter became easier, and love became something real — something I could hold onto.
+                <br><br>
+                You are the most incredible person I've ever known. Your kindness, your strength,
+                your beauty (both inside and out), and the way you make everyone around you feel
+                special — it leaves me in awe every single day.
+                <br><br>
+                Thank you for being you. For the late-night talks, the silly jokes, the comfortable
+                silences, and the adventures we've shared. Thank you for choosing me, for loving me,
+                and for making my world infinitely better just by being in it.
+                <br><br>
+                I can't wait for all the memories we have yet to create. Every sunrise, every sunset,
+                every ordinary Tuesday — I want them all, as long as I have you.
+            </p>
+            <p class="letter-closing">Forever yours,<br>💋</p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--   SURPRISE BUTTON                           -->
+    <!-- ============================================ -->
+    <div class="surprise-section">
+        <button class="surprise-btn" id="surpriseBtn" onclick="revealSurprise()">
+            💝 Click for a Surprise!
+        </button>
+        <div class="surprise-message" id="surpriseMessage">
+            <!-- ⚠️ CUSTOMIZE THE SURPRISE MESSAGE -->
+            🌟 You are the best thing that ever happened to me, Mariam!<br>
+            I love you more than words can say.<br>
+            <span style="font-size:2rem;">💖💖💖</span>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--   FOOTER                                    -->
+    <!-- ============================================ -->
+    <footer>
+        <p class="footer-hearts">💕 💕 💕</p>
+        <p>Made with all my heart, just for you, Mariam. &copy; <span id="currentYear"></span></p>
+    </footer>
+
+    <!-- ============================================ -->
+    <!--   LIGHTBOX OVERLAY                          -->
+    <!-- ============================================ -->
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Enlarged photo" id="lightboxImg">
+    </div>
+
+    <!-- ============================================ -->
+    <!--   JAVASCRIPT                                -->
+    <!-- ============================================ -->
+    <script>
+        // =============================================
+        //  ⚠️ RELATIONSHIP START DATE:
+        //  January 10, 2026 (midnight)
+        //  Change the time if you need a specific hour.
+        // =============================================
+        const RELATIONSHIP_START = "January 10, 2026 00:00:00";
+
+        // --- Floating Hearts Generator ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartEmojis = ['💕', '💖', '💗', '💝', '💘', '🩷', '💓', '✨', '🌸', '💐'];
+            const numHearts = 25;
+
+            // Clear existing hearts
+            container.innerHTML = '';
+
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('floating-heart');
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 95 + '%';
+                heart.style.fontSize = (Math.random() * 1.6 + 0.7) + 'rem';
+                heart.style.animationDuration = (Math.random() * 10 + 7) + 's';
+                heart.style.animationDelay = (Math.random() * 12) + 's';
+                heart.style.opacity = (Math.random() * 0.5 + 0.15);
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // Recreate hearts periodically for continuous effect
+        setInterval(createFloatingHearts, 30000);
+
+        // --- Love Counter ---
+        function updateLoveCounter() {
+            const startDate = new Date(RELATIONSHIP_START);
+            const now = new Date();
+            const diffMs = now - startDate;
+
+            if (diffMs < 0) {
+                document.getElementById('counterDays').textContent = '...';
+                document.getElementById('counterDetail').textContent = 'Our story begins soon!';
+                return;
+            }
+
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            const diffSeconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+            document.getElementById('counterDays').textContent = diffDays.toLocaleString();
+            document.getElementById('counterDetail').textContent =
+                `That's ${diffDays.toLocaleString()} days, ${diffHours} hours, ${diffMinutes} minutes, and ${diffSeconds} seconds of pure happiness. 💞`;
+        }
+        updateLoveCounter();
+        setInterval(updateLoveCounter, 1000);
+
+        // --- Lightbox ---
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // --- Surprise Button ---
+        function revealSurprise() {
+            const message = document.getElementById('surpriseMessage');
+            const btn = document.getElementById('surpriseBtn');
+
+            if (message.classList.contains('visible')) {
+                message.classList.remove('visible');
+                btn.textContent = '💝 Click for a Surprise!';
+            } else {
+                message.classList.add('visible');
+                btn.textContent = '💝 Click Again to Hide';
+                // Create burst of hearts
+                createHeartBurst();
+            }
+        }
+
+        function createHeartBurst() {
+            const container = document.getElementById('heartsContainer');
+            const burstEmojis = ['💖', '💕', '💗', '💝', '💘', '✨', '🌟', '💐'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('floating-heart');
+                heart.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                heart.style.left = (40 + Math.random() * 20) + '%';
+                heart.style.top = '60%';
+                heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                heart.style.animationDelay = '0s';
+                heart.style.opacity = '1';
+                container.appendChild(heart);
+
+                // Remove after animation
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }
+
+        // --- Scroll-triggered animations ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px',
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and entries
+        document.querySelectorAll(
+            '.gallery-item, .timeline-entry, .reason-card, .love-letter, .counter-card'
+        ).forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(25px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(el);
+        });
+
+        // --- Set current year in footer ---
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // --- Smooth scroll for nav links (fallback for older browsers) ---
+        document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // --- Active nav link on scroll ---
+        const sections = document.querySelectorAll('section, .section-header, .love-counter');
+        const navLinks = document.querySelectorAll('nav a');
+
+        function updateActiveNav() {
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 120 && rect.bottom >= 120) {
+                    currentSectionId = section.id || section.querySelector('[id]')?.id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href').replace('#', '');
+                if (href === currentSectionId ||
+                    (currentSectionId === 'counter' && href === 'home') ||
+                    (currentSectionId === '' && href === 'home')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        console.log('💕 Website loaded! Remember to:');
+        console.log('  1. Replace all photo src URLs in the gallery section');
+        console.log('  2. Customize the timeline memories');
+        console.log('  3. Update the names in the hero (replace "Alex" with your name)');
+        console.log('  4. Personalize the love letter and reasons');
+        console.log('  5. Enjoy sharing this with Mariam!');
+    </script>
+</body>
+</html>
